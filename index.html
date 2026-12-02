@@ -2221,7 +2221,7 @@ section.snap,#moments #tools{display:none !important}
 @media (max-width:560px){ .snav{left:max(16px, env(safe-area-inset-left,0px)); right:max(16px, env(safe-area-inset-right,0px)); padding:5px; transform:translateY(-150%)} .snav.on{transform:none} .snav .sl{display:none} .snav nav{width:100%; justify-content:space-between} .snav nav a{padding:9px 12px; font-size:.85rem} }
 </style>
 
-<style>#intro{display:none !important} .jp-note .x{display:none !important} #more{display:none !important} .pv-more{text-align:center;margin-top:28px;font-weight:600} .pv-more a{color:inherit;text-decoration:underline;text-underline-offset:4px}</style>
+<style>#intro{display:none !important} .jp-note .x{display:none !important}</style>
 <!-- ================= INTRO ================= -->
 <div class="intro" id="intro" role="dialog" aria-label="Intro">
   <div class="cam">
@@ -2313,12 +2313,11 @@ section.snap,#moments #tools{display:none !important}
   </section>
   <section class="blk pv-sec" id="work" aria-label="Case files">
     <div class="wrap">
-      <div class="sec-head pv-head"><span class="jr-chip"><i></i>3 case studies · research, product &amp; service</span><h2>Case <span class="o">files</span></h2><p>Electric flight, banking and industrial maintenance. Each project shows the problem and how I solved it; tap a cover to collapse it.</p></div>
+      <div class="sec-head pv-head"><span class="jr-chip"><i></i>6 projects · research, product &amp; service</span><h2>Case <span class="o">files</span></h2><p>From electric flight to a skincare app. Each project shows the problem and how I solved it; tap a cover to collapse it.</p></div>
       <div class="pv" id="pv" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Case studies">
         <div class="pv-vp"><div class="pv-track" id="pvTrack"></div></div>
         <div class="pv-ctl"><button type="button" class="pv-b" id="pvPrev" aria-label="Show previous project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button><div class="pv-dots" id="pvDots"></div><button type="button" class="pv-b" id="pvNext" aria-label="Show next project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
       </div>
-      <p class="pv-more"><a href="https://www.behance.net/govindpatel2003" target="_blank" rel="noopener">More projects on Behance ↗</a></p>
     </div>
   </section>
   <section class="rcs" id="work-rcs" aria-label="Case files (previous carousel)" hidden>
@@ -3475,10 +3474,13 @@ try {
   const D = [
     ['Vayu', 'Demola project · Service design', 'vayu-cover.jpg', 'https://govind28patel-bit.github.io/Electric-Flight-Aviation/'],
     ['Bank of Baroda', 'Usability testing · Web redesign', 'bob-cover.jpg', 'https://govind28patel-bit.github.io/bank-of-baroda/'],
-    ['Konecranes', 'Demola project · Team of 5', 'konecranes-cover.jpg', 'https://govind28patel-bit.github.io/Konecranes/'] ];
+    ['Konecranes', 'Demola project · Team of 5', 'konecranes-cover.jpg', 'https://govind28patel-bit.github.io/Konecranes/'],
+    ['DermaSafe', 'UI case study · 2026', 'dermasafe-poster.jpg', 'https://govind28patel-bit.github.io/Beauty-Personal-Care/'],
+    ['Furever Family', 'Mobile app · Pet health care', 'pet-cover.jpg', 'https://govind28patel-bit.github.io/pet-health-care-app/'],
+    ['Multi Device', 'Multi-device concept · XEV 9e', 'multidevice-cover.jpg', 'https://govind28patel-bit.github.io/Multi-device-design/'] ];
   const PSX = [["Many people in India with allergy-prone skin mix prescribed, Ayurvedic and unbranded products whose labels use non-standard ingredient names, so they react even after reading the label.", "I designed an allergy-aware ingredient checker that scans a whole shelf against the user’s allergy profile, catches allergens hidden under alternate names, and shows the source behind every warning. My role: research, flows, UI and a coded prototype, solo."], ["Electric aircraft need a 20–45 minute stop to charge or swap batteries. India wants regional flights, but most UDAN routes fail on cost, and a stop that feels like a delay empties the seats electric flight depends on.", "I designed the stop as the product: it is shown honestly at booking, groups get a 12-hour seat hold, passengers see a live battery and countdown, Time Bank and Arrive Fresh make the wait useful, and a Time Promise pays out automatically past 45 minutes. I produced as-is and to-be service blueprints, an app and a website. My role: research, blueprint, UX and UI."], ["Condition-monitoring outputs for crane services were hard to turn into a clear next action for the maintenance and service people reading them.", "Our team of five reshaped those outputs into decision-ready guidance over six design iterations and presented a demo."], ["Key actions were buried. Loan details, FD rates and login sat 3–4 levels deep behind banners, floating buttons and long menus, and first-time users had no guidance.", "I tested five loan tasks with three participants, benchmarked SBI, HDFC and Axis, and audited five screens. I then redesigned the homepage, grouped the navigation and built 4-step loan and FD flows that show rates, status and a full review before commitment. This was a small qualitative study, so I treated findings as directional."], ["Pet owners struggle to get immediate vet help, ambulances or rescue. With no single platform, care gets delayed: 65% of pet parents I surveyed in Pune still book vets by phone.", "One app for vet and grooming bookings, care reminders, health records and community, plus an SOS that books an ambulance with one swipe from any screen."], ["XEV owners pull out the phone for one number. There’s no lock confirmation after walking away, battery needs the app, the low-battery alert only lives on the dashboard, and AC can’t be started from the wrist.", "I designed Me4U across phone, watch and car display, so owners check, control and find the car from whichever device is closest. Every task is within two taps of Home."]];
   const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-  PSX.splice(0, PSX.length, PSX[1], PSX[3], PSX[2]);
+  PSX.splice(0, PSX.length, PSX[1], PSX[3], PSX[2], PSX[0], PSX[4], PSX[5]);
   const STEP = 60, SCALE = .85, N = D.length; let cur = 0;
   track.innerHTML = D.map((d, i) => `<div class="pv-s" data-i="${i}"><div class="pv-in"><div class="pv-cv"><button type="button" class="pv-img" aria-label="Show ${d[0]}"><img src="${d[2]}" alt="${d[0]} case study cover" draggable="false"></button><div class="pv-ps" aria-hidden="true"><div><b>The problem</b><p>${esc(PSX[i][0])}</p></div><div><b>How I solved it</b><p>${esc(PSX[i][1])}</p></div></div></div><p class="pv-lb"><b>${d[0]}</b><span>${d[1]}</span><span class="pv-hint">Tap the cover to hide the problem &amp; solution</span><a href="${d[3]}" target="_blank" rel="noopener">View case study <span aria-hidden="true">&#8599;</span></a></p></div></div>`).join('');
   dots.innerHTML = D.map((d, i) => `<button type="button" aria-label="Show slide ${i + 1}: ${d[0]}"></button>`).join('');
