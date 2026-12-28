@@ -2553,8 +2553,8 @@ section.snap,#moments #tools{display:none !important}
         <ul class="fp-work">
           <li><a href="https://govind28patel-bit.github.io/Beauty-Personal-Care/" target="_blank" rel="noopener"><img src="dermasafe-cover.jpg" alt="DermaSafe case study cover"><span><b>DermaSafe</b>Allergy-aware ingredient checker · UI</span><i>↗</i></a></li>
           <li><a href="https://govind28patel-bit.github.io/bank-of-baroda/" target="_blank" rel="noopener"><img src="bob-cover.jpg" alt="Bank of Baroda case study cover"><span><b>Bank of Baroda</b>Usability testing · Website redesign</span><i>↗</i></a></li>
-          <li><a href="https://govind28patel-bit.github.io/pet-health-care-app/" target="_blank" rel="noopener"><img src="pet-cover.jpg" alt="Furever Family case study cover"><span><b>Furever Family</b>Pet health care app</span><i>↗</i></a></li>
           <li><a href="https://govind28patel-bit.github.io/caseflow/" target="_blank" rel="noopener"><img src="cashflow-cover.jpg" alt="Cashflow case study cover"><span><b>Cashflow</b>Fintech app · Top 50, Design Pitch 2026</span><i>↗</i></a></li>
+          <li><a href="https://govind28patel-bit.github.io/pet-health-care-app/" target="_blank" rel="noopener"><img src="pet-cover.jpg" alt="Furever Family case study cover"><span><b>Furever Family</b>Pet health care app</span><i>↗</i></a></li>
           <li><a href="https://govind28patel-bit.github.io/Electric-Flight-Aviation/" target="_blank" rel="noopener"><img src="vayu-cover.jpg" alt="Vayu case study cover"><span><b>Vayu</b>Demola project · Electric regional flight</span><i>↗</i></a></li>
           <li><a href="https://govind28patel-bit.github.io/Konecranes/" target="_blank" rel="noopener"><span class="ph">▤</span><span><b>Konecranes</b>Demola project · Condition monitoring</span><i>↗</i></a></li>
         </ul></section>
@@ -2706,8 +2706,8 @@ if (seenIntro) {} else if (true) enter(false); else { setTimeout(() => enter(fal
              { t: 'Vayu<br>case study.', d: 'The stop is the product: electric regional flight.', img: 'vayu-cover.jpg' },
              { t: 'Konecranes<br>case study.', d: 'Monitoring outputs turned into decision-ready guidance.', img: 'konecranes-cover.jpg' },
              { t: 'Bank of Baroda<br>case study.', d: 'Usability testing, then a website redesign.', img: 'bob-cover.jpg' },
-             { t: 'Furever Family<br>case study.', d: 'Pet health care in one app.', img: 'pet-cover.jpg' },
-             { t: 'Cashflow<br>case study.', d: 'Know which bills can move before money runs short.', img: 'cashflow-cover.jpg' }];
+             { t: 'Cashflow<br>case study.', d: 'Know which bills can move before money runs short.', img: 'cashflow-cover.jpg' },
+             { t: 'Furever Family<br>case study.', d: 'Pet health care in one app.', img: 'pet-cover.jpg' }];
   W.forEach(w => { w.im = new Image(); w.im.src = w.img; });
   let wi = 0, wt = 0, wLast = 0; const DUR = 4.5;
   const dashes = $$('#wDash i'), cv = $('#wcv'), x = cv.getContext('2d');
@@ -2730,7 +2730,7 @@ if (seenIntro) {} else if (true) enter(false); else { setTimeout(() => enter(fal
 
 /* ---------- marquee ---------- */
 const mqTxt = ['UI Design', 'Motion Graphic', 'Video Editing', 'Graphic Design', '3D Modelling'];
-const mq2 = ['Case Files Unlocked', 'DermaSafe', 'Vayu', 'Konecranes', 'Case Files Unlocked', 'Bank of Baroda', 'Furever Family', 'Cashflow']; $('#mq2').innerHTML = [...mq2, ...mq2].map(t => `<span>${t}</span>`).join('');
+const mq2 = ['Case Files Unlocked', 'DermaSafe', 'Vayu', 'Konecranes', 'Case Files Unlocked', 'Bank of Baroda', 'Cashflow', 'Furever Family']; $('#mq2').innerHTML = [...mq2, ...mq2].map(t => `<span>${t}</span>`).join('');
 
 /* ---------- nav state + copy ---------- */
 const navA = $$('.hnav a');
@@ -3494,13 +3494,13 @@ try {
   const D = [
     ['Vayu', 'Demola project · Service design', 'vayu-cover.jpg', 'https://govind28patel-bit.github.io/Electric-Flight-Aviation/'],
     ['Bank of Baroda', 'Usability testing · Web redesign', 'bob-cover.jpg', 'https://govind28patel-bit.github.io/bank-of-baroda/'],
+    ['Cashflow', 'Fintech app · Top 50, Design Pitch 2026', 'cashflow-cover.jpg', 'https://govind28patel-bit.github.io/caseflow/'],
     ['Konecranes', 'Demola project · Team of 5', 'konecranes-cover.jpg', 'https://govind28patel-bit.github.io/Konecranes/'],
     ['DermaSafe', 'UI case study · 2026', 'dermasafe-cover.jpg', 'https://govind28patel-bit.github.io/Beauty-Personal-Care/'],
-    ['Furever Family', 'Mobile app · Pet health care', 'pet-cover.jpg', 'https://govind28patel-bit.github.io/pet-health-care-app/'],
-    ['Cashflow', 'Fintech app · Top 50, Design Pitch 2026', 'cashflow-cover.jpg', 'https://govind28patel-bit.github.io/caseflow/'] ];
+    ['Furever Family', 'Mobile app · Pet health care', 'pet-cover.jpg', 'https://govind28patel-bit.github.io/pet-health-care-app/'] ];
   const PSX = [["Many people in India with allergy-prone skin mix prescribed, Ayurvedic and unbranded products whose labels use non-standard ingredient names, so they react even after reading the label.", "I designed an allergy-aware ingredient checker that scans a whole shelf against the user’s allergy profile, catches allergens hidden under alternate names, and shows the source behind every warning. My role: research, flows, UI and a coded prototype, solo."], ["Electric aircraft need a 20–45 minute stop to charge or swap batteries. India wants regional flights, but most UDAN routes fail on cost, and a stop that feels like a delay empties the seats electric flight depends on.", "I designed the stop as the product: it is shown honestly at booking, groups get a 12-hour seat hold, passengers see a live battery and countdown, Time Bank and Arrive Fresh make the wait useful, and a Time Promise pays out automatically past 45 minutes. I produced as-is and to-be service blueprints, an app and a website. My role: research, blueprint, UX and UI."], ["Condition-monitoring outputs for crane services were hard to turn into a clear next action for the maintenance and service people reading them.", "Our team of five reshaped those outputs into decision-ready guidance over six design iterations and presented a demo."], ["Key actions were buried. Loan details, FD rates and login sat 3–4 levels deep behind banners, floating buttons and long menus, and first-time users had no guidance.", "I tested five loan tasks with three participants, benchmarked SBI, HDFC and Axis, and audited five screens. I then redesigned the homepage, grouped the navigation and built 4-step loan and FD flows that show rates, status and a full review before commitment. This was a small qualitative study, so I treated findings as directional."], ["Pet owners struggle to get immediate vet help, ambulances or rescue. With no single platform, care gets delayed: 65% of pet parents I surveyed in Pune still book vets by phone.", "One app for vet and grooming bookings, care reminders, health records and community, plus an SOS that books an ambulance with one swipe from any screen."], ["Rent and bills often leave the account days before salary arrives. A bank app shows only today’s balance, so people find out they are short when it is too late to act.", "I interviewed people about surprise low balances, then designed an app that shows what is safe to spend, names the day money runs short, and lets you drag a bill to a new date. Feedback showed my first version looked finished but wasn’t, so I rebuilt it around which Indian bills can really wait. It is a concept with a working prototype and sample data."]];
   const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-  PSX.splice(0, PSX.length, PSX[1], PSX[3], PSX[2], PSX[0], PSX[4], PSX[5]);
+  PSX.splice(0, PSX.length, PSX[1], PSX[3], PSX[5], PSX[2], PSX[0], PSX[4]);
   const STEP = 60, SCALE = .85, N = D.length; let cur = 0;
   track.innerHTML = D.map((d, i) => `<div class="pv-s" data-i="${i}"><div class="pv-in"><div class="pv-cv"><button type="button" class="pv-img" aria-label="${d[0]}: show the problem and how I solved it" aria-expanded="false"><img src="${d[2]}" alt="${d[0]} case study cover" draggable="false"></button><span class="pv-tip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 8-6.2 1.8L10 19z"/></svg><span class="on-hov">Hover to see the problem &amp; solution</span><span class="on-tap t-open">Tap to see the problem &amp; solution</span><span class="on-tap t-shut">Tap to hide</span></span><div class="pv-ps" aria-hidden="true"><div><b>The problem</b><p>${esc(PSX[i][0])}</p></div><div><b>How I solved it</b><p>${esc(PSX[i][1])}</p></div></div></div><p class="pv-lb"><b>${d[0]}</b><span>${d[1]}</span><a href="${d[3]}" target="_blank" rel="noopener">View case study <span aria-hidden="true">&#8599;</span></a></p></div></div>`).join('');
   dots.innerHTML = D.map((d, i) => `<button type="button" aria-label="Show slide ${i + 1}: ${d[0]}"></button>`).join('');
