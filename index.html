@@ -2111,6 +2111,16 @@ svg.links{z-index:1} /* lines tuck behind the portrait instead of crossing the f
 .pv-dots button.on{width:28px; opacity:1}
 @media (max-width:700px){ .pv{--sw:72vw; height:calc(var(--sw) * .66 + 200px)} .pv-lb b{font-size:1rem} }
 @media (prefers-reduced-motion: reduce){ .pv-track,.pv-in{transition-duration:.01s} }
+.on-tap{display:none}
+@media (hover:none){ .on-hov{display:none} .on-tap{display:inline} .pv-s.open .t-open,.pv-s:not(.open) .t-shut{display:none} }
+.pv-tip{position:absolute; left:50%; bottom:12px; z-index:3; translate:-50% 0; display:inline-flex; align-items:center; gap:7px; padding:8px 14px; border-radius:999px; background:rgba(18,18,20,.92); color:#fff; font-size:.8rem; font-weight:500; line-height:1.2; white-space:nowrap; pointer-events:none; box-shadow:0 0 0 1px rgba(255,255,255,.2), 0 10px 24px -8px rgba(0,0,0,.7); transition:opacity .25s}
+.pv-tip svg{width:14px; height:14px; color:#ff7a3d; flex:none}
+.pv-s:not(.on) .pv-tip{opacity:0}
+.pv-ps::before,.pv-ps::after{content:""; position:absolute; left:0; right:0; height:16px}
+.pv-ps::before{bottom:100%} .pv-ps::after{top:100%}
+@media (hover:hover){ .pv-s.open .pv-tip{opacity:0} }
+.pv{transition:height .4s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion: reduce){ .pv{transition:none} }
 /* arrows sit beside the cover, so they stay put whatever the text height */
 .pv-side{--gap:44px; position:absolute; top:calc(var(--sw) * .33 + 4px); z-index:12; width:52px; height:52px; margin:-26px 0 0 -26px; border:1px solid rgba(255,255,255,.18); background:rgba(28,28,31,.88); color:#f5f5f5; box-shadow:0 10px 26px -10px rgba(0,0,0,.8)}
 .pv-side.pv-l{left:calc(50% - var(--sw) / 2 - var(--gap))}
@@ -2321,7 +2331,7 @@ section.snap,#moments #tools{display:none !important}
   </section>
   <section class="blk pv-sec" id="work" aria-label="Case files">
     <div class="wrap">
-      <div class="sec-head pv-head"><span class="jr-chip"><i></i>6 projects · research, product &amp; service</span><h2>Case <span class="o">files</span></h2><p>From electric flight to a skincare app. Each project shows the problem and how I solved it; tap a cover to collapse it.</p></div>
+      <div class="sec-head pv-head"><span class="jr-chip"><i></i>6 projects · research, product &amp; service</span><h2>Case <span class="o">files</span></h2><p>From electric flight to a skincare app. <span class="on-hov">Hover over</span><span class="on-tap">Tap</span> a cover to see the problem and how I solved it.</p></div>
       <div class="pv" id="pv" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Case studies">
         <div class="pv-vp"><div class="pv-track" id="pvTrack"></div></div>
         <button type="button" class="pv-b pv-side pv-l" id="pvPrev" aria-label="Show previous project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="pv-b pv-side pv-r" id="pvNext" aria-label="Show next project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
@@ -3492,7 +3502,7 @@ try {
   const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
   PSX.splice(0, PSX.length, PSX[1], PSX[3], PSX[2], PSX[0], PSX[4], PSX[5]);
   const STEP = 60, SCALE = .85, N = D.length; let cur = 0;
-  track.innerHTML = D.map((d, i) => `<div class="pv-s" data-i="${i}"><div class="pv-in"><div class="pv-cv"><button type="button" class="pv-img" aria-label="Show ${d[0]}"><img src="${d[2]}" alt="${d[0]} case study cover" draggable="false"></button><div class="pv-ps" aria-hidden="true"><div><b>The problem</b><p>${esc(PSX[i][0])}</p></div><div><b>How I solved it</b><p>${esc(PSX[i][1])}</p></div></div></div><p class="pv-lb"><b>${d[0]}</b><span>${d[1]}</span><span class="pv-hint">Tap the cover to hide the problem &amp; solution</span><a href="${d[3]}" target="_blank" rel="noopener">View case study <span aria-hidden="true">&#8599;</span></a></p></div></div>`).join('');
+  track.innerHTML = D.map((d, i) => `<div class="pv-s" data-i="${i}"><div class="pv-in"><div class="pv-cv"><button type="button" class="pv-img" aria-label="${d[0]}: show the problem and how I solved it" aria-expanded="false"><img src="${d[2]}" alt="${d[0]} case study cover" draggable="false"></button><span class="pv-tip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 8-6.2 1.8L10 19z"/></svg><span class="on-hov">Hover to see the problem &amp; solution</span><span class="on-tap t-open">Tap to see the problem &amp; solution</span><span class="on-tap t-shut">Tap to hide</span></span><div class="pv-ps" aria-hidden="true"><div><b>The problem</b><p>${esc(PSX[i][0])}</p></div><div><b>How I solved it</b><p>${esc(PSX[i][1])}</p></div></div></div><p class="pv-lb"><b>${d[0]}</b><span>${d[1]}</span><a href="${d[3]}" target="_blank" rel="noopener">View case study <span aria-hidden="true">&#8599;</span></a></p></div></div>`).join('');
   dots.innerHTML = D.map((d, i) => `<button type="button" aria-label="Show slide ${i + 1}: ${d[0]}"></button>`).join('');
   const slides = [...track.children], dbs = [...dots.children];
   const render = () => {
@@ -3505,18 +3515,23 @@ try {
     dbs.forEach((b, i) => { b.classList.toggle('on', i === cur); b.setAttribute('aria-current', i === cur ? 'true' : 'false'); });
   };
   const setOpen = (s, on) => { s.classList.toggle('open', on); s.querySelector('.pv-ps').setAttribute('aria-hidden', String(!on)); s.querySelector('.pv-img').setAttribute('aria-expanded', String(on)); pv.classList.toggle('ps-open', on); s.style.setProperty('--ph', on ? s.querySelector('.pv-ps').offsetHeight + 'px' : '0px'); pv.style.height = on ? `calc(var(--sw) * .66 + 212px + ${s.querySelector('.pv-ps').offsetHeight}px)` : ''; };
-  const go = i => { slides.forEach(s => { delete s.dataset.hv; setOpen(s, false); }); cur = (i + N) % N; render(); setOpen(slides[cur], true); };
+  const go = i => { slides.forEach(s => { setOpen(s, false); }); cur = (i + N) % N; render(); };
   slides.forEach((s, i) => { const cv = s.querySelector('.pv-cv');
-    cv.addEventListener('click', () => { if (i !== cur) return go(i); if (s.dataset.hv) delete s.dataset.hv; else setOpen(s, !s.classList.contains('open')); });
-    cv.addEventListener('mouseenter', () => { if (i === cur && matchMedia('(hover:hover)').matches && !s.classList.contains('open')) { s.dataset.hv = '1'; setOpen(s, true); } });
-    cv.addEventListener('mouseleave', () => { if (s.dataset.hv) { delete s.dataset.hv; setOpen(s, false); } }); });
+    // mouse: hover opens it, leaving the project closes it. Touch and keyboard: press the cover to open or close
+    let ptr = ''; const mouse = e => e.pointerType === 'mouse', cover = s.querySelector('.pv-img');
+    cv.addEventListener('pointerdown', e => { ptr = e.pointerType; });
+    cv.addEventListener('click', e => { const m = ptr === 'mouse' && e.detail > 0; ptr = ''; if (i !== cur) return go(i); setOpen(s, m || !s.classList.contains('open')); });
+    cover.addEventListener('pointermove', e => { if (mouse(e) && !e.buttons && i === cur && !s.classList.contains('open')) setOpen(s, true); });
+    let shut = 0; const inn = s.querySelector('.pv-in');
+    inn.addEventListener('pointerenter', () => clearTimeout(shut));
+    inn.addEventListener('pointerleave', e => { if (mouse(e)) { clearTimeout(shut); shut = setTimeout(() => { if (s.classList.contains('open')) setOpen(s, false); }, 220); } }); });
   dbs.forEach((b, i) => b.addEventListener('click', () => go(i)));
   document.getElementById('pvPrev').addEventListener('click', () => go(cur - 1));
   document.getElementById('pvNext').addEventListener('click', () => go(cur + 1));
   pv.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); } if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); } });
   let sx = null; pv.addEventListener('pointerdown', e => { sx = e.clientX; });
   pv.addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1)); });
-  addEventListener('resize', () => { render(); if (slides[cur].classList.contains('open')) setOpen(slides[cur], true); }); render(); setOpen(slides[cur], true); addEventListener('load', () => { if (slides[cur].classList.contains('open')) setOpen(slides[cur], true); });
+  addEventListener('resize', () => { render(); if (slides[cur].classList.contains('open')) setOpen(slides[cur], true); }); render();
 })();
 (() => {
   if (!/github\.io$/i.test(location.hostname)) return;
