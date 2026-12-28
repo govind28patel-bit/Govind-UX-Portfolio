@@ -2111,6 +2111,16 @@ svg.links{z-index:1} /* lines tuck behind the portrait instead of crossing the f
 .pv-dots button.on{width:28px; opacity:1}
 @media (max-width:700px){ .pv{--sw:72vw; height:calc(var(--sw) * .66 + 200px)} .pv-lb b{font-size:1rem} }
 @media (prefers-reduced-motion: reduce){ .pv-track,.pv-in{transition-duration:.01s} }
+/* arrows sit beside the cover, so they stay put whatever the text height */
+.pv-side{--gap:44px; position:absolute; top:calc(var(--sw) * .33 + 4px); z-index:12; width:52px; height:52px; margin:-26px 0 0 -26px; border:1px solid rgba(255,255,255,.18); background:rgba(28,28,31,.88); color:#f5f5f5; box-shadow:0 10px 26px -10px rgba(0,0,0,.8)}
+.pv-side.pv-l{left:calc(50% - var(--sw) / 2 - var(--gap))}
+.pv-side.pv-r{left:calc(50% + var(--sw) / 2 + var(--gap))}
+.pv-side:hover{background:rgba(28,28,31,.88)}
+@media (hover:hover){ .pv-side:hover{background:#ff5a1f; border-color:#ff5a1f} }
+.pv-side:active{background:#ff5a1f; border-color:#ff5a1f}
+.pv-side:focus-visible{outline:2px solid #ff5a1f; outline-offset:3px}
+.pv-ctl{padding:12px 14px}
+@media (max-width:700px){ .pv-side{--gap:8px; width:46px; height:46px; margin:-23px 0 0 -23px} }
 /* problem / solution reveal on the active cover */
 .pv-cv{position:relative; width:100%; border-radius:12px}
 .pv-ps{position:absolute; inset:0; z-index:2; display:flex; flex-direction:column; justify-content:center; gap:12px; padding:18px 20px; border-radius:12px; overflow:auto; text-align:left; color:#f2f2f3; cursor:pointer;
@@ -2314,7 +2324,8 @@ section.snap,#moments #tools{display:none !important}
       <div class="sec-head pv-head"><span class="jr-chip"><i></i>6 projects · research, product &amp; service</span><h2>Case <span class="o">files</span></h2><p>From electric flight to a skincare app. Each project shows the problem and how I solved it; tap a cover to collapse it.</p></div>
       <div class="pv" id="pv" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Case studies">
         <div class="pv-vp"><div class="pv-track" id="pvTrack"></div></div>
-        <div class="pv-ctl"><button type="button" class="pv-b" id="pvPrev" aria-label="Show previous project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button><div class="pv-dots" id="pvDots"></div><button type="button" class="pv-b" id="pvNext" aria-label="Show next project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
+        <button type="button" class="pv-b pv-side pv-l" id="pvPrev" aria-label="Show previous project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="pv-b pv-side pv-r" id="pvNext" aria-label="Show next project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
+        <div class="pv-ctl"><div class="pv-dots" id="pvDots"></div></div>
       </div>
     </div>
   </section>
